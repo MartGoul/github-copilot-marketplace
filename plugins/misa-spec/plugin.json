@@ -1,0 +1,12 @@
+{
+  "name": "misa-spec",
+  "version": "0.1.0",
+  "description": "Adaptation Misa française non officielle, en mode fichiers sans CLI, des contrats OpenSpec v2.3.0 spec-driven.",
+  "keywords": [
+    "openspec",
+    "spec-driven",
+    "specifications",
+    "file-based",
+    "misa"
+  ]
+}

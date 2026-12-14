@@ -1,0 +1,30 @@
+{
+  "name": "misa-marketplace",
+  "owner": {
+    "name": "Misa"
+  },
+  "metadata": {
+    "description": "Plugins Misa pour GitHub Copilot dans Visual Studio Code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "misa-sdd",
+      "description": "Workflow SDD hybride (Superpowers et OpenSpec) sans CLI.",
+      "version": "0.1.0",
+      "source": "./plugins/misa-sdd"
+    },
+    {
+      "name": "misa-conventions",
+      "description": "Instructions de développement Misa appliquées selon les fichiers.",
+      "version": "0.1.0",
+      "source": "./plugins/misa-conventions"
+    },
+    {
+      "name": "misa-spec",
+      "description": "Workflows OpenSpec spec-driven en mode fichiers, sans CLI.",
+      "version": "0.1.0",
+      "source": "./plugins/misa-spec"
+    }
+  ]
+}

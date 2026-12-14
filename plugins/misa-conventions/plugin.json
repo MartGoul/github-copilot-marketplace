@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "misa-conventions",
+  "version": "0.1.0",
+  "description": "Instructions de développement Misa (C#, CQRS, formulaires Razor Pages) appliquées automatiquement selon les fichiers.",
+  "keywords": ["conventions", "instructions", "csharp", "cqrs", "razor-pages", "misa"]
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "misa-sdd",
+  "version": "0.1.0",
+  "description": "Workflow de développement piloté par les spécifications (SDD) pour Misa : discipline Superpowers et artefacts OpenSpec, sans CLI.",
+  "license": "MIT",
+  "keywords": ["sdd", "spec-driven", "tdd", "workflow", "misa"]
+}
