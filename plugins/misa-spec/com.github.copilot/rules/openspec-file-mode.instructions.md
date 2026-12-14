@@ -1,5 +1,5 @@
 ---
-applyTo: "openspec/**/*"
+applyTo: "projects/*/specifications/openspec/**/*"
 ---
 
 # OpenSpec spec-driven — adaptation Misa en mode fichiers
@@ -12,15 +12,23 @@ Cette instruction décrit une adaptation Misa non officielle des formats et cont
 - Une idée floue passe par `openspec-explore`; pour un objectif de changement clair, router automatiquement vers `openspec-propose` sans demander à l’utilisateur de nommer la skill. Annoncer tous les artefacts visés et obtenir la confirmation d’écriture requise avant de créer le plan complet.
 - `openspec-new-change` crée seulement le scaffold et s’arrête. `openspec-propose` rédige tout le plan en une passe puis s’arrête. `openspec-continue-change` ne produit qu’un seul prochain artefact. `openspec-ff-change` produit tout le plan puis s’arrête avant le code.
 - `openspec-update-change` prépare puis applique uniquement les révisions expressément confirmées, une à la fois. Ces cinq parcours sont planning-only : ils ne modifient jamais le code.
-- Seul `openspec-apply-change` peut implémenter du code, sur demande d’implémentation explicite. Il suit les tâches une par une et s’arrête aux ambiguïtés ou sorties de périmètre. `openspec-verify-change` est strictement en lecture seule.
+- `openspec-apply-change` ne peut pas réaliser d’implémentation dans ce mode : toute tâche qui nécessite de créer ou modifier du code dans le dépôt applicatif doit s’arrêter avant l’écriture et signaler cette limite. `openspec-verify-change` est strictement en lecture seule.
 - `openspec-sync-specs` fusionne les deltas dans les specs courantes sans archiver. `openspec-archive-change` et `openspec-bulk-archive-change` déplacent des changements seulement après les contrôles et confirmations décrits par leurs skills. `openspec-onboard` guide en lecture seule. `openspec-init` initialise uniquement après demande et confirmation explicites.
+
+## Centralisation et résolution des chemins
+
+- Toutes les spécifications et opérations OpenSpec sont centralisées dans `Misa.Knowledge`, jamais dans le dépôt applicatif. Cela comprend les propositions, deltas, tâches, changements et archives.
+- `<projet>` est le nom physique exact, casse comprise, du dossier racine du dépôt applicatif ouvert dans le workspace (par exemple `Scp.PortailAnonyme`). Ne pas le déduire d’un nom de solution, d’un identifiant logique ou d’un autre dossier, et ne jamais normaliser sa casse.
+- Résoudre la racine `Misa.Knowledge` dans cet ordre : (1) utiliser le dossier nommé exactement `Misa.Knowledge` présent dans le workspace ; (2) s’il n’y en a pas, lire `knowledgePath` dans `~/.misa-sdd.json` ; (3) si ce chemin est absent ou inutilisable, demander une seule fois à l’utilisateur le chemin de `Misa.Knowledge` et proposer qu’il l’enregistre lui-même dans ce fichier. Ne pas modifier automatiquement `~/.misa-sdd.json`. En cas de plusieurs racines correspondantes ou de chemin ambigu, arrêter et demander une clarification plutôt que choisir arbitrairement.
+- Le dossier central des spécifications est `<Misa.Knowledge>/projects/<projet>/specifications/`. S’il n’existe pas, demander une confirmation explicite avant de le créer. Toutes les opérations OpenSpec restent ensuite sous son root `openspec/`, soit `<Misa.Knowledge>/projects/<projet>/specifications/openspec/` ; ne pas utiliser un root `openspec/` ailleurs.
+- Il est impossible, dans ce mode, de créer ou modifier quoi que ce soit dans le dépôt applicatif, quel qu’en soit le type. Si une opération demanderait d’y écrire, arrêter avant toute écriture et signaler cette limite.
 
 ## Root reconnu et limites de schéma
 
-- Travailler uniquement sous un root `openspec/` choisi explicitement par l’utilisateur. Ne jamais choisir arbitrairement parmi plusieurs roots, ni en créer un implicitement. Si aucun root n’existe, expliquer l’initialisation et attendre sa demande.
-- Le root standard contient `openspec/config.yaml` avec `schema: spec-driven`, `openspec/specs/`, `openspec/changes/` et `openspec/changes/archive/`. Lire seulement les éléments nécessaires et autorisés. La configuration et les métadonnées OpenSpec ne sont utilisables que si les règles locales les autorisent ; une interdiction locale prioritaire l’emporte.
-- Chaque nouveau changement est un dossier plat et unique `openspec/changes/<nom-kebab-case>/` avec `.openspec.yaml` contenant exactement les métadonnées minimales `schema: spec-driven` et `created: YYYY-MM-DD`. Les artefacts de changement sont `proposal.md`, les deltas `specs/<capability>/spec.md`, `design.md` si nécessaire, et `tasks.md`.
-- L’archive utilise `openspec/changes/archive/YYYY-MM-DD-<nom>/`. La date vient du contexte fourni, jamais d’une supposition sur l’horloge de la machine.
+- Travailler uniquement sous le root `<Misa.Knowledge>/projects/<projet>/specifications/openspec/` résolu selon les règles ci-dessus. Ne jamais utiliser un autre root, ni créer implicitement le root `openspec/`. S’il n’existe pas, expliquer l’initialisation et attendre la demande explicite de l’utilisateur.
+- Le root standard contient `config.yaml` avec `schema: spec-driven`, `specs/`, `changes/` et `changes/archive/`. Lire seulement les éléments nécessaires et autorisés. La configuration et les métadonnées OpenSpec ne sont utilisables que si les règles locales les autorisent ; une interdiction locale prioritaire l’emporte.
+- Chaque nouveau changement est un dossier plat et unique `changes/<nom-kebab-case>/` avec `.openspec.yaml` contenant exactement les métadonnées minimales `schema: spec-driven` et `created: YYYY-MM-DD`. Les artefacts de changement sont `proposal.md`, les deltas `specs/<capability>/spec.md`, `design.md` si nécessaire, et `tasks.md`.
+- L’archive utilise `changes/archive/YYYY-MM-DD-<nom>/`. La date vient du contexte fourni, jamais d’une supposition sur l’horloge de la machine.
 - Ne reconnaître que le schéma par défaut. Si un schéma différent, un store personnalisé ou une action de lifecycle est visible, arrêter avant d’interpréter ou modifier la partie concernée. Ne pas inventer de fallback ni déduire une sémantique personnalisée.
 
 ## Contrats de rédaction v2.3.0
