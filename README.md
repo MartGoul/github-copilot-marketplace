@@ -1,0 +1,1 @@
+# Marketplace pour Plugin de Github Copilot (AMF)
